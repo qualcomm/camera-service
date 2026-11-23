@@ -1097,7 +1097,7 @@ class RecorderServiceProxy: public IRecorderService {
       memmove(CMSG_DATA(cmsg), fds.data(), fds.size() * sizeof(int32_t));
     }
 
-    ssize_t bytes_sent = sendmsg(socket_, (struct msghdr *)&msg, 0);
+    ssize_t bytes_sent = sendmsg(socket_, (struct msghdr *)&msg, MSG_NOSIGNAL);
     free(buffer);
     if (bytes_sent == -1) {
       return -errno;

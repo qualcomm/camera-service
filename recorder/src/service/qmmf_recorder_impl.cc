@@ -273,10 +273,7 @@ status_t RecorderImpl::DeRegisterClient(const uint32_t client_id,
       // Carry-on even stop track fails.
     }
 
-    for (auto track : track_map) {
-      uint32_t client_track_id  = track.first;
-      uint32_t service_track_id = track.second;
-
+    for (auto client_track_id  : client_track_ids) {
       ret = DeleteVideoTrack(client_id, client_track_id);
       if (ret != 0) {
         QMMF_WARN("%s: Client(%u): Track(%u) internal delete track failed!,",

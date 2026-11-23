@@ -2651,7 +2651,7 @@ void RecorderServiceCallbackProxy::SendCallbackData(RecorderClientCallbacksAsync
   }
 
   // Send message
-  ssize_t bytes_sent = sendmsg(callback_socket_, &msg, 0);
+  ssize_t bytes_sent = sendmsg(callback_socket_, &msg, MSG_NOSIGNAL);
   if (bytes_sent == -1) {
     QMMF_ERROR("%s: sendmsg failed: %s", __func__, strerror(errno));
     close(callback_socket_);

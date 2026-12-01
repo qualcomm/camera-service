@@ -123,7 +123,9 @@ enum class SocId {
   kGLYMUR_KALAMBO = 719,
   kSHIKRA_CQM = 756,
   kSHIKRA_CQS = 758,
-  kSHIKRA_IQS = 759
+  kSHIKRA_IQS = 759,
+  kNORD_AU = 798,
+  kNORD_QAIM = 803
 };
 
 struct StreamBuffer {
@@ -494,6 +496,8 @@ class Target {
       case SocId::kNORD_QAM:
       case SocId::kNORD_QAIMH:
       case SocId::kNORD_QAIML:
+      case SocId::kNORD_QAIM:
+      case SocId::kNORD_AU:
       case SocId::kNORD_SMP:
         return "nord";
 

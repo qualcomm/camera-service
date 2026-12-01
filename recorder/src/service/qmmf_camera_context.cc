@@ -2921,8 +2921,6 @@ status_t CameraContext::UpdateRequest(bool cached) {
     return 0;
   }
 
-  last_submitted_streaming_requests_ = streaming_active_requests_;
-
   // in fastswitch mode, when switching from preview plus video stream to
   // preview only stream, endOfStream vendor tag should be set to release
   // pending buffer hold by camx with EIS enabled.
@@ -3066,6 +3064,8 @@ status_t CameraContext::UpdateRequest(bool cached) {
     }
 
     assert(req_id >= 0);
+    // Cache the finalized metadata used for submission, including the current FPS.
+    last_submitted_streaming_requests_ = streaming_active_requests_;
     streaming_request_id_ = req_id;
 
     for (auto const& stream_id : stream_ids) {

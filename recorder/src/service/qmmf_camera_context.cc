@@ -2903,6 +2903,11 @@ status_t CameraContext::UpdateRequest(bool cached) {
     i++;
   }
 
+  if (streaming_active_requests_.empty()) {
+    QMMF_INFO("%s: No active request, cancelling the request!", __func__);
+    return CancelRequest();
+  }
+
   size_t size = streaming_active_requests_[0].streamIds.size();
 
   QMMF_INFO("%s: Number of streams(%ld) to start", __func__, size);

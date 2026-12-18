@@ -36,8 +36,6 @@ SourcePath=/usr/bin/qti-cam-server
 DefaultDependencies=no
 Conflicts=shutdown.target
 Before=shutdown.target
-Requires=dev-cam_req_mgr.device
-After=dev-cam_req_mgr.device
 
 [Service]
 Type=notify
@@ -48,6 +46,11 @@ Restart=on-failure
 RuntimeDirectory=cam_server
 RuntimeDirectoryMode=0775
 RuntimeDirectoryPreserve=yes
-CacheDirectory=camera
+RuntimeDirectory=camera
+# No CacheDirectory=camera: it implies RequiresMountsFor=/var/cache/camera,
+# which delays start until var.mount. /var/cache/camera is optional for CamX.
+# wait-cam-ready.sh must stay the first ExecCondition= so the overlay check
+# never runs before the camera driver is ready (a "skip" would be silent).
+ExecCondition=/usr/libexec/qmmf-server/wait-cam-ready.sh
 ExecCondition=/usr/libexec/qmmf-server/check-camx-overlay.sh
 ExecStart=/usr/bin/qti-cam-server

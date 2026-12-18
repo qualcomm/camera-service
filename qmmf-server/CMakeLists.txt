@@ -50,6 +50,7 @@ install(FILES
 
 install(PROGRAMS
         ${CMAKE_CURRENT_SOURCE_DIR}/check-camx-overlay.sh
+        ${CMAKE_CURRENT_SOURCE_DIR}/wait-cam-ready.sh
         DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/qmmf-server)
 
 install(FILES

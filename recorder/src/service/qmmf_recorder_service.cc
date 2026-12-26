@@ -1124,6 +1124,8 @@ void RecorderService::ProcessRequest(int client_socket, RecorderClientReqMsg req
     video_param.xtrabufs = req_msg.create_video_track().video_params().xtrabufs();
     video_param.flags =
         static_cast<VideoFlags>(req_msg.create_video_track().video_params().flags());
+    video_param.colorimetry = static_cast<Colorimetry>(
+        req_msg.create_video_track().video_params().colorimetry());
 
     const std::string extra_data = req_msg.create_video_track().extra_params();
     VideoExtraParam extra_param(extra_data.c_str(), extra_data.size());

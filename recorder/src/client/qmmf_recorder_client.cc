@@ -302,6 +302,7 @@ class RecorderServiceProxy: public IRecorderService {
     vparam->set_rotation(static_cast<RotationMsg>(params.rotation));
     vparam->set_xtrabufs(params.xtrabufs);
     vparam->set_flags(static_cast<VideoFlagsMsg>(params.flags));
+    vparam->set_colorimetry(static_cast<uint32_t>(params.colorimetry));
 
     const void *extra_data = xtraparam.GetAndLock();
     size_t extra_param_size = xtraparam.Size();

@@ -104,6 +104,7 @@ message VideoTrackParamMsg {
   RotationMsg rotation = 6;
   int32 xtrabufs = 7;
   VideoFlagsMsg flags = 8;
+  uint32 colorimetry = 9;
 }
 
 // Image related

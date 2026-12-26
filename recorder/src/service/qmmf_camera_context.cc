@@ -4191,7 +4191,7 @@ status_t CameraPort::Init() {
       default:
         QMMF_ERROR("%s: Invalid video color space, colorimetry = %d",
             __func__, static_cast<int>(params_.colorimetry));
-        break;
+        return -EINVAL;
     }
   }
 #endif

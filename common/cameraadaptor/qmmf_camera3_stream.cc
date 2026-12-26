@@ -81,7 +81,8 @@ Camera3Stream::Camera3Stream(int id, size_t maxSize,
       is_stream_idle_(true),
       prepared_buffers_count_(0),
       dummy_buffer_{},
-      stream_camera_id() {
+      stream_camera_id(),
+      color_space_(-1) {
   camera3_stream::stream_type = CAMERA3_STREAM_OUTPUT;
   camera3_stream::width = outputConfiguration.width;
   camera3_stream::height = outputConfiguration.height;

@@ -34,6 +34,7 @@
 #define LOG_TAG "RecorderService"
 
 #ifndef HAVE_BINDER
+#include <cmath>
 #include <systemd/sd-daemon.h>
 #endif
 #include "common/config/qmmf_config.h"
@@ -1202,6 +1203,24 @@ void RecorderService::ProcessRequest(int client_socket, RecorderClientReqMsg req
 
     auto ret = ReturnTrackBuffer(client_id, track_id, buffers);
     return;
+  }
+  case RECORDER_SERVICE_CMDS::RECORDER_SET_VIDEOTRACK_PARAMS: {
+    const auto& msg = req_msg.set_video_track_param();
+    const auto& data = msg.param();
+    status_t ret = -EINVAL;
+
+    if (msg.type() == VIDEO_PARAM_FRAMERATE && data.size() == sizeof(float)) {
+      float fps;
+      std::memcpy(&fps, data.data(), sizeof(fps));
+      // The interval must not be zero and has to fit into 64 bits.
+      if (std::isfinite(fps) && fps >= 1e-3f && fps <= 1000.0f) {
+        ret = SetVideoTrackParam(msg.client_id(), msg.track_id(),
+                                 VideoParam::kFrameRate, &fps, sizeof(fps));
+      }
+    }
+    resp_msg.set_command(req_msg.command());
+    resp_msg.set_status(ret);
+    break;
   }
   case RECORDER_SERVICE_CMDS::RECORDER_GET_VENDOR_TAG_DESCRIPTOR:
   {
